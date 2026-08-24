@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Làm ny tôi nhé? 💗</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(
+                135deg,
+                #ffd6e7,
+                #ffeaf2,
+                #ffc4da
+            );
+
+            animation: backgroundMove 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes backgroundMove {
+            from {
+                background-position: left top;
+            }
+
+            to {
+                background-position: right bottom;
+            }
+        }
+
+        /* =====================================
+           HẠT SÁNG
+        ===================================== */
+
+        .particle {
+            position: absolute;
+
+            width: 6px;
+            height: 6px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+
+            from {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-20vh);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================
+           KHUNG CHÍNH
+        ===================================== */
+
+        .card {
+
+            width: min(90%, 650px);
+
+            min-height: 430px;
+
+            padding: 55px 30px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.75);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 35px;
+
+            box-shadow:
+                0 20px 60px rgba(255, 70, 130, 0.25);
+
+            position: relative;
+
+            z-index: 5;
+
+            animation: cardAppear 1s ease;
+        }
+
+        @keyframes cardAppear {
+
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* =====================================
+           CÂU HỎI
+        ===================================== */
+
+        #question {
+            width: 100%;
+        }
+
+        h1 {
+
+            margin: 0 0 20px;
+
+            font-size: clamp(35px, 7vw, 65px);
+
+            color: #ff4f87;
+
+            animation: titlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+        }
+
+        .subtitle {
+
+            margin-bottom: 45px;
+
+            color: #777;
+
+            font-size: 20px;
+        }
+
+        /* =====================================
+           KHU VỰC NÚT
+        ===================================== */
+
+        .buttons {
+
+            min-height: 120px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 30px;
+
+            position: relative;
+        }
+
+        button {
+
+            border: none;
+
+            cursor: pointer;
+
+            border-radius: 999px;
+
+            font-family: inherit;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            padding: 16px 32px;
+
+            transition:
+                transform 0.35s ease,
+                width 0.35s ease,
+                height 0.35s ease,
+                font-size 0.35s ease;
+        }
+
+        /* =====================================
+           ĐỒNG Ý
+        ===================================== */
+
+        #yes {
+
+            background: linear-gradient(
+                135deg,
+                #ff4081,
+                #ff75a5
+            );
+
+            color: white;
+
+            box-shadow:
+                0 10px 25px rgba(255, 60, 130, 0.35);
+        }
+
+        #yes:hover {
+
+            box-shadow:
+                0 15px 35px rgba(255, 60, 130, 0.5);
+        }
+
+        /* =====================================
+           KHÔNG ĐỒNG Ý
+        ===================================== */
+
+        #no {
+
+            background: white;
+
+            color: #ff4f87;
+
+            border: 2px solid #ff9fbd;
+
+            box-shadow:
+                0 8px 20px rgba(255, 80, 130, 0.15);
+
+            position: relative;
+        }
+
+        /* =====================================
+           MÀN HÌNH ĐỒNG Ý
+        ===================================== */
+
+        #success {
+
+            display: none;
+
+            animation: successAppear 1s ease;
+        }
+
+        @keyframes successAppear {
+
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .big-heart {
+
+            font-size: 100px;
+
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        #success h2 {
+
+            margin: 15px 0;
+
+            color: #ff3f7d;
+
+            font-size: clamp(35px, 6vw, 60px);
+        }
+
+        #success p {
+
+            color: #777;
+
+            font-size: 20px;
+        }
+
+        /* =====================================
+           TIM BAY
+        ===================================== */
+
+        .heart {
+
+            position: absolute;
+
+            color: rgba(255, 80, 140, 0.45);
+
+            font-size: 25px;
+
+            pointer-events: none;
+
+            animation: heartFloat linear infinite;
+        }
+
+        @keyframes heartFloat {
+
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-15vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================
+           PHÁO HOA
+        ===================================== */
+
+        .firework {
+
+            position: fixed;
+
+            font-size: 30px;
+
+            pointer-events: none;
+
+            z-index: 20;
+
+            animation: firework 1.5s ease-out forwards;
+        }
+
+        @keyframes firework {
+
+            0% {
+                transform: scale(0.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        /* =====================================
+           ĐIỆN THOẠI
+        ===================================== */
+
+        @media (max-width: 600px) {
+
+            .card {
+                min-height: 400px;
+                padding: 40px 20px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+
+            button {
+                font-size: 16px;
+                padding: 14px 22px;
+            }
+
+            .subtitle {
+                font-size: 17px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         HẠT SÁNG
+    ====================================== -->
+
+    <div class="particle" style="left:5%; animation-duration:7s;"></div>
+    <div class="particle" style="left:15%; animation-duration:9s;"></div>
+    <div class="particle" style="left:25%; animation-duration:6s;"></div>
+    <div class="particle" style="left:40%; animation-duration:10s;"></div>
+    <div class="particle" style="left:55%; animation-duration:8s;"></div>
+    <div class="particle" style="left:70%; animation-duration:7s;"></div>
+    <div class="particle" style="left:85%; animation-duration:11s;"></div>
+    <div class="particle" style="left:95%; animation-duration:8s;"></div>
+
+
+    <!-- =====================================
+         TIM BAY
+    ====================================== -->
+
+    <div class="heart" style="left:8%; animation-duration:8s;">♥</div>
+    <div class="heart" style="left:20%; animation-duration:10s;">♥</div>
+    <div class="heart" style="left:35%; animation-duration:7s;">♥</div>
+    <div class="heart" style="left:50%; animation-duration:11s;">♥</div>
+    <div class="heart" style="left:65%; animation-duration:8s;">♥</div>
+    <div class="heart" style="left:80%; animation-duration:9s;">♥</div>
+    <div class="heart" style="left:92%; animation-duration:12s;">♥</div>
+
+
+    <!-- =====================================
+         CARD
+    ====================================== -->
+
+    <div class="card">
+
+        <!-- =================================
+             CÂU HỎI
+        ================================== -->
+
+        <div id="question">
+
+            <h1>
+                Làm ny tôi nhé? 💗
+            </h1>
+
+            <div class="subtitle">
+                Tôi có một câu hỏi muốn hỏi bạn...
+            </div>
+
+            <div class="buttons">
+
+                <button id="yes">
+                    Đồng ý 💗
+                </button>
+
+                <button id="no">
+                    Không đồng ý
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             KHI ĐỒNG Ý
+        ================================== -->
+
+        <div id="success">
+
+            <div class="big-heart">
+                💗
+            </div>
+
+            <h2>
+                Ocee yêu nhau nhé! 💕
+            </h2>
+
+            <p>
+                Cảm ơn vì đã cho chúng ta một cơ hội.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // =========================================
+        // LẤY PHẦN TỬ
+        // =========================================
+
+        const yesButton =
+            document.getElementById("yes");
+
+        const noButton =
+            document.getElementById("no");
+
+        const question =
+            document.getElementById("question");
+
+        const success =
+            document.getElementById("success");
+
+        const subtitle =
+            document.querySelector(".subtitle");
+
+
+        // =========================================
+        // BIẾN ĐẾM
+        // =========================================
+
+        let noCount = 0;
+
+
+        // =========================================
+        // NÚT ĐỒNG Ý
+        // =========================================
+
+        yesButton.addEventListener(
+            "click",
+            function () {
+
+                question.style.display = "none";
+
+                success.style.display = "block";
+
+                createFireworks();
+
+            }
+        );
+
+
+        // =========================================
+        // NÚT KHÔNG ĐỒNG Ý
+        // =========================================
+
+        noButton.addEventListener(
+            "click",
+            function () {
+
+                noCount++;
+
+
+                // =================================
+                // NÚT ĐỒNG Ý LỚN DẦN
+                // =================================
+
+                let scale =
+                    1 + noCount * 0.15;
+
+                yesButton.style.transform =
+                    `scale(${scale})`;
+
+
+                // =================================
+                // LẦN THỨ 5
+                // =================================
+
+                if (noCount > 4) {
+
+                    noButton.style.display =
+                        "none";
+
+                    return;
+                }
+
+
+                // =================================
+                // NÚT NHỎ DẦN
+                // =================================
+
+                let size =
+                    19 - noCount * 3;
+
+                noButton.style.fontSize =
+                    size + "px";
+
+
+                let padding =
+                    16 - noCount * 2;
+
+                noButton.style.padding =
+                    `${padding}px ${padding + 12}px`;
+
+
+                // =================================
+                // VỊ TRÍ NGẪU NHIÊN
+                // =================================
+
+                const maxX = 140;
+                const maxY = 100;
+
+                const randomX =
+                    Math.random() *
+                    maxX * 2 -
+                    maxX;
+
+                const randomY =
+                    Math.random() *
+                    maxY * 2 -
+                    maxY;
+
+
+                noButton.style.transform =
+                    `translate(${randomX}px, ${randomY}px)`;
+
+
+                // =================================
+                // ĐỔI CÂU
+                // =================================
+
+                const texts = [
+
+                    "Thật sự không muốn sao? 😳",
+
+                    "Cho mình một cơ hội được không? 🥺",
+
+                    "Nghĩ lại một chút nhé 💗",
+
+                    "Chắc chắn không đó? 😭"
+
+                ];
+
+
+                subtitle.textContent =
+                    texts[noCount - 1];
+
+            }
+        );
+
+
+        // =========================================
+        // PHÁO HOA TIM
+        // =========================================
+
+        function createFireworks() {
+
+            for (
+                let i = 0;
+                i < 30;
+                i++
+            ) {
+
+                const firework =
+                    document.createElement("div");
+
+                firework.className =
+                    "firework";
+
+                firework.textContent =
+                    Math.random() > 0.5
+                    ? "💗"
+                    : "✨";
+
+
+                firework.style.left =
+                    Math.random() * 100 + "%";
+
+                firework.style.top =
+                    Math.random() * 100 + "%";
+
+
+                firework.style.animationDelay =
+                    Math.random() * 0.8 + "s";
+
+
+                document.body.appendChild(
+                    firework
+                );
+
+
+                setTimeout(
+                    () => {
+                        firework.remove();
+                    },
+                    2000
+                );
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
